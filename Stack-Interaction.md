@@ -1,4 +1,4 @@
-Luwra supplies a template `Value<T>` which acts as an interface between Lua and C++ in terms of values. It is easily extendable by creating a new template specialization of `Value` for your type. By default, Luwra ships with specializations for every numeric C type, `bool`, `const char*`, `std::string` and `std::tuple<...>` (push-only). It also supports reference and transformation of [user types](https://github.com/vapourismo/luwra/wiki/User-Types).
+Luwra supplies a template `Value<T>` which acts as an interface between Lua and C++ in terms of values. It is extendable by creating a new template specialization of `Value` for your type. By default, Luwra ships with specializations for every numeric C type, `bool`, `const char*`, `std::string` and `std::tuple<...>` (push-only). It also supports reference and transformation of [user types](https://github.com/vapourismo/luwra/wiki/User-Types).
 
 ### From C++ to Lua
 Each `Value<T>` must contain a `static int Push(lua_State* lua, T value)` function. The `Push` function is responsible for pushing the value onto a Lua execution stack.
