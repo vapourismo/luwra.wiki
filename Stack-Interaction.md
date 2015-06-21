@@ -1,4 +1,4 @@
-## Stack Interaction
+## Core mechanism
 Luwra uses a template `Value<T>` which acts as a mediator between Lua and C++ in terms of values. It is easily extendable by creating a new template specialization of `Value` for your type. By default, Luwra ships with specializations for every numeric C type, `bool`, `const char*`, `std::string` and `std::tuple<...>` (push-only).
 
 ### From C++ to Lua
