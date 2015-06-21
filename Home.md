@@ -1,5 +1,3 @@
-# Luwra
-
 Check out the entire wiki!
 
 ## A note about this documentation
