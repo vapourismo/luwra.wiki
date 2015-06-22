@@ -78,3 +78,5 @@ print(point:x(), point:y())
 -- Set property 'x'
 point:x(4.2)
 ```
+
+This is the [complete example](https://github.com/vapourismo/luwra/blob/master/examples/usertypes.cpp).
