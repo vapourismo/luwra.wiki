@@ -24,7 +24,7 @@ luwra::push(lua, "Hello World");
 ```
 
 ## From Lua to C++
-Every `Value<T>` specialization shall also contain a `static T read(lua_State* lua, int index)` function, which is responsible for retrieving values from the stack. The implementation must also perform checks in order to avoid unexpected behavior.
+Every `Value<T>` specialization shall also contain a `static T read(lua_State* lua, int index)` function, which is responsible for retrieving values from the stack. The implementation must also perform type checks in order to avoid unexpected behavior.
 
 The expression `luwra::Value<T>::read(state, index)` is exchangeable with `luwra::read<T>(state, index)` for convenience.
 
