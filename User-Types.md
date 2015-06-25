@@ -32,7 +32,7 @@ All of its component can be converted to Lua C functions.
 ```c++
 lua_CFunction ctor     = luwra::wrap_constructor<Point, double, double>;
 lua_CFunction scale    = luwra::wrap_method<Point, void(double), &Point::scale>;
-lua_CFunction tostr    = luwra::wrap_method<Point, std::string(), &Point::toString>;
+lua_CFunction to_str   = luwra::wrap_method<Point, std::string(), &Point::toString>;
 lua_CFunction access_x = luwra::wrap_property<Point, double, &Point::x>;
 lua_CFunction access_y = luwra::wrap_property<Point, double, &Point::y>;
 ```
@@ -51,7 +51,7 @@ luwra::register_user_type<Point>(
     },
     // Meta methods may be registered aswell
     {
-        {"__tostring", tostr}
+        {"__tostring", to_str}
     }
 );
 
