@@ -26,6 +26,8 @@ luwra::push(lua, "Hello World");
 ## From Lua to C++
 Every `Value<T>` specialization shall also contain a `static T read(lua_State* lua, int index)` function, which is responsible for retrieving values from the stack. The implementation must also perform checks in order to avoid unexpected behavior.
 
+The expression `luwra::Value<T>::read(state, index)` is exchangeable with `luwra::read<T>(state, index)` for convenience.
+
 Retrieving each value seperately can be cumbersome. Luwra provides a function `apply` which lets you call a function using the values on the stack. `apply` works with `std::function` objects and function pointers. It also lets you specify where to begin extracting values.
 
 ```c++
@@ -48,7 +50,7 @@ int result = luwra::apply(lua, 1, my_fun);
 int result = luwra::apply(lua, -2, my_fun);
 
 // All of this is essentially syntactic sugar for
-int result = my_fun(Value<int>::read(lua, 1), Value<int>::read(lua, 2), Value<int>::read(lua, 3)); 
+int result = my_fun(luwra::read<int>(lua, 1), luwra::read<int>(lua, 2)); 
 ```
 
 ## Support for more types
