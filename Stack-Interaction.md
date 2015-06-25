@@ -1,6 +1,6 @@
 Luwra supplies a template `Value<T>` which acts as an interface between Lua and C++ in terms of values. It is extendable by creating a new template specialization of `Value` for your type. By default, Luwra ships with specializations for every numeric C type, `bool`, `const char*`, `std::string` and `std::tuple<...>` (push-only). It also supports reference and construction of [user types](https://github.com/vapourismo/luwra/wiki/User-Types).
 
-Have a look at one of these examples, if the following wall of text is too much for you.
+Have a look at these examples, if the following wall of text is too much for you.
 * [Stack interaction](https://github.com/vapourismo/luwra/blob/master/examples/stack.cpp)
 * [Custom types](https://github.com/vapourismo/luwra/blob/master/examples/types.cpp)
 
