@@ -56,8 +56,7 @@ luwra::register_user_type<Point>(
 );
 
 // Register constructor
-luwra::push(lua, ctor);
-lua_setglobal(lua, "Point");
+luwra::register_global(lua, "Point", ctor);
 ```
 
 Finally, use your newly created user type in Lua.
