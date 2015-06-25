@@ -24,7 +24,7 @@ luwra::push(lua, "Hello World");
 ```
 
 ## From Lua to C++
-Every `Value<T>` specialization must also contain a `static T read(lua_State* lua, int index)` function, which is responsible for retrieving values from the stack. The implementation must also perform checks in order to avoid unexpected behavior.
+Every `Value<T>` specialization shall also contain a `static T read(lua_State* lua, int index)` function, which is responsible for retrieving values from the stack. The implementation must also perform checks in order to avoid unexpected behavior.
 
 Retrieving each value seperately can be cumbersome. Luwra provides a function `apply` which lets you call a function using the values on the stack. `apply` works with `std::function` objects and function pointers. It also lets you specify where to begin extracting values.
 
