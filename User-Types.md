@@ -37,10 +37,10 @@ lua_CFunction access_x = luwra::wrap_field<Point, double, &Point::x>;
 lua_CFunction access_y = luwra::wrap_field<Point, double, &Point::y>;
 ```
 
-Next, you need to register its meta table and constructor. Luwra takes care of generating a garbage-collection hook. The garbage collector deletes instances which have been instantiated using the constructor or the `Value<T&>` specialization. Instances which have been created using the `Value<T*>` specialization inherit their C++ life-span.
+Next, you need to register its metatable and constructor. Luwra takes care of generating a garbage-collection hook. The garbage collector deletes instances which have been instantiated using the constructor or the `Value<T&>` specialization. Instances which have been created using the `Value<T*>` specialization inherit their C++ life-span.
 
 ```c++
-// Register the meta table
+// Register the metatable
 luwra::register_user_type<Point>(
     lua,
     // Methods need to be declared here
