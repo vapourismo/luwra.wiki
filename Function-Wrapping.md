@@ -7,7 +7,7 @@ int my_function(const char* a, int b) {
 }
 
 // Convert to lua_CFunction
-lua_CFunction cfun = luwra::wrap_function<int(const char*, int), my_function>;
+lua_CFunction cfun = LUWRA_WRAP_FUNCTION(my_function);
 
 // Do something with it, for example set it as a Lua global function
 luwra::register_global(lua, "my_function", cfun);
