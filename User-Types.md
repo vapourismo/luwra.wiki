@@ -30,7 +30,7 @@ struct Point {
 All of its component can be converted to Lua C functions.
 
 ```c++
-lua_CFunction ctor     = luwra::wrap_constructor<Point, double, double>;
+lua_CFunction ctor     = LUWRA_WRAP_CONSTRUCTOR(Point, double, double);
 lua_CFunction scale    = LUWRA_WRAP_METHOD(Point::scale);
 lua_CFunction to_str   = LUWRA_WRAP_METHOD(Point::toString);
 lua_CFunction access_x = LUWRA_WRAP_FIELD(Point::x);
