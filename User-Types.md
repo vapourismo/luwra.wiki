@@ -27,7 +27,7 @@ struct Point {
 };
 ``` 
 
-All of its component can be converted to Lua C functions.
+All of its components can be converted to Lua C functions.
 
 ```c++
 lua_CFunction ctor     = LUWRA_WRAP_CONSTRUCTOR(Point, double, double);
