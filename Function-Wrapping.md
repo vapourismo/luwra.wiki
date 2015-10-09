@@ -1,4 +1,4 @@
-One of Luwra's core features is function wrapping. It allows you to turn a function into a C function which can be used by Lua.
+One of Luwra's core features is function wrapping. It allows you to turn any function into a `lua_CFunction` which can be used by Lua. All parameter and return types need to have a `Value<T>` specialization. See [Stack Interaction](https://github.com/vapourismo/luwra/wiki/Stack-Interaction) for more.
 
 ```c++
 // Assuming your function looks something like this
