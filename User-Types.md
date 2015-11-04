@@ -41,7 +41,7 @@ Next, you need to register its metatable and constructor. Luwra takes care of ge
 
 ```c++
 // Register the metatable
-luwra::register_user_type<Point>(
+luwra::registerUserType<Point>(
     lua,
     // Methods need to be declared here
     {
@@ -56,7 +56,7 @@ luwra::register_user_type<Point>(
 );
 
 // Register constructor
-luwra::register_global(lua, "Point", ctor);
+luwra::setGlobal(lua, "Point", ctor);
 ```
 
 Finally, use your newly created user type in Lua.
