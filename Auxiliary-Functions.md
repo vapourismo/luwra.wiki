@@ -1,10 +1,10 @@
 ## Register globals
-The helper function `register_global` allows you to register names in the global namespace. 
+The helper function `setGlobal` allows you to register names in the global namespace. 
 
 ```c++
-luwra::register_global(lua, "global_integer", 1337);
-luwra::register_global(lua, "global_number", 13.37);
-luwra::register_global(lua, "global_string", "Hello World");
+luwra::setGlobal(lua, "global_integer", 1337);
+luwra::setGlobal(lua, "global_number", 13.37);
+luwra::setGlobal(lua, "global_string", "Hello World");
 
 // ... translates to ...
 
@@ -19,10 +19,10 @@ lua_setglobal(lua, "global_number");
 ```
 
 ## Create tables
-`new_table` gives you the ability to create new tables and register fields comfortably.
+`newTable` gives you the ability to create new tables and register fields comfortably.
 
 ```c++
-luwra::new_table(
+luwra::newTable(
     lua,
     "my_field", "my_value",
     13, 38
@@ -31,7 +31,7 @@ luwra::new_table(
 // ... translates to ...
 
 lua_newtable(lua);
-luwra::set_fields(
+luwra::setFields(
     lua, -1,
     "my_field", "my_value",
     13, 38
