@@ -10,7 +10,7 @@ int my_function(const char* a, int b) {
 lua_CFunction cfun = LUWRA_WRAP_FUNCTION(my_function);
 
 // Do something with it, for example set it as a Lua global function
-luwra::register_global(lua, "my_function", cfun);
+luwra::setGlobal(lua, "my_function", cfun);
 ```
 
 Check out this [complete example](https://github.com/vapourismo/luwra/blob/master/examples/functions.cpp).
