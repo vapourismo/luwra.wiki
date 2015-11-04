@@ -21,7 +21,7 @@ struct Point {
         y *= f;
     }
 
-    std::string toString() {
+    std::string __tostring() {
         return "<Point(" + std::to_string(x) + ", " + std::to_string(y) + ")>";
     }
 };
@@ -32,7 +32,7 @@ All of its components can be converted to Lua C functions.
 ```c++
 lua_CFunction ctor     = LUWRA_WRAP_CONSTRUCTOR(Point, double, double);
 lua_CFunction scale    = LUWRA_WRAP_METHOD(Point::scale);
-lua_CFunction to_str   = LUWRA_WRAP_METHOD(Point::toString);
+lua_CFunction to_str   = LUWRA_WRAP_METHOD(Point::__tostring);
 lua_CFunction access_x = LUWRA_WRAP_FIELD(Point::x);
 lua_CFunction access_y = LUWRA_WRAP_FIELD(Point::y);
 ```
@@ -41,6 +41,21 @@ Next, you need to register its metatable and constructor. Luwra takes care of ge
 
 ```c++
 // Register the metatable
+luwra::registerUserType<Point>(
+    lua,
+    // Methods need to be declared here
+    {
+        LUWRA_METHOD(Point, scale),
+        LUWRA_FIELD(Point, x),
+        LUWRA_FIELD(Point, y)
+    },
+    // Meta methods may be registered aswell
+    {
+        LUWRA_METHOD(Point, __tostring)
+    }
+);
+
+// The above is equivalent to this
 luwra::registerUserType<Point>(
     lua,
     // Methods need to be declared here
