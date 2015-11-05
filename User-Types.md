@@ -41,14 +41,19 @@ Next, you need to register its metatable and constructor. Luwra takes care of ge
 
 ```c++
 // Register the metatable
-luwra::registerUserType<Point>(
+luwra::registerUserType<Point(double, double)>(
     lua,
+
+    // Constructor name
+    "Point",
+
     // Methods need to be declared here
     {
         LUWRA_MEMBER(Point, scale),
         LUWRA_MEMBER(Point, x),
         LUWRA_MEMBER(Point, y)
     },
+
     // Meta methods may be registered aswell
     {
         LUWRA_MEMBER(Point, __tostring)
@@ -58,19 +63,20 @@ luwra::registerUserType<Point>(
 // The above is equivalent to this
 luwra::registerUserType<Point>(
     lua,
+
     // Methods need to be declared here
     {
         {"scale", scale},
         {"x",     access_x},
         {"y",     access_y}
     },
+
     // Meta methods may be registered aswell
     {
         {"__tostring", to_str}
     }
 );
 
-// Register constructor
 luwra::setGlobal(lua, "Point", ctor);
 ```
 
