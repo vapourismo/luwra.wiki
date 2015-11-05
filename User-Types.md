@@ -31,10 +31,10 @@ All of its components can be converted to Lua C functions.
 
 ```c++
 lua_CFunction ctor     = LUWRA_WRAP_CONSTRUCTOR(Point, double, double);
-lua_CFunction scale    = LUWRA_WRAP_METHOD(Point::scale);
-lua_CFunction to_str   = LUWRA_WRAP_METHOD(Point::__tostring);
-lua_CFunction access_x = LUWRA_WRAP_FIELD(Point::x);
-lua_CFunction access_y = LUWRA_WRAP_FIELD(Point::y);
+lua_CFunction scale    = LUWRA_WRAP(Point::scale);
+lua_CFunction to_str   = LUWRA_WRAP(Point::__tostring);
+lua_CFunction access_x = LUWRA_WRAP(Point::x);
+lua_CFunction access_y = LUWRA_WRAP(Point::y);
 ```
 
 Next, you need to register its metatable and constructor. Luwra takes care of generating a garbage-collection hook. The garbage collector deletes instances which have been instantiated using the constructor or the `Value<T&>` specialization. Instances which have been created using the `Value<T*>` specialization inherit their C++ life-span.
@@ -45,13 +45,13 @@ luwra::registerUserType<Point>(
     lua,
     // Methods need to be declared here
     {
-        LUWRA_METHOD(Point, scale),
-        LUWRA_FIELD(Point, x),
-        LUWRA_FIELD(Point, y)
+        LUWRA_MEMBER(Point, scale),
+        LUWRA_MEMBER(Point, x),
+        LUWRA_MEMBER(Point, y)
     },
     // Meta methods may be registered aswell
     {
-        LUWRA_METHOD(Point, __tostring)
+        LUWRA_MEMBER(Point, __tostring)
     }
 );
 
