@@ -30,12 +30,10 @@ luwra::newTable(
 
 // ... translates to ...
 
-lua_newtable(lua);
-luwra::setFields(
-    lua, -1,
-    "my_field", "my_value",
-    13, 38
-);
+luwra::push<luwra::FieldVector>(lua, {
+    {"my_field", "my_value"},
+    {13, 38}
+});
 
 // .. translates to ...
 
