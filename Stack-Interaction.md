@@ -53,6 +53,8 @@ int result = luwra::apply(lua, -2, my_fun);
 int result = my_fun(luwra::read<int>(lua, 1), luwra::read<int>(lua, 2)); 
 ```
 
+If you would like to push the result of `my_fun` back onto the stack, use `luwra::map` instead of `luwra::apply`.
+
 ## Support for more types
 In order to make Luwra able to handle more types, you simply have to specialize the `Value` template in a manner that it can handle.
 
