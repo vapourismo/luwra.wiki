@@ -37,7 +37,7 @@ lua_CFunction access_x = LUWRA_WRAP(Point::x);
 lua_CFunction access_y = LUWRA_WRAP(Point::y);
 ```
 
-Next, you need to register its metatable and constructor. Luwra takes care of generating a garbage-collection hook. The garbage collector deletes instances which have been instantiated using the constructor or the `Value<T&>` specialization. Instances which have been created using the `Value<T*>` specialization inherit their C++ life-span.
+Next, you need to register its metatable and constructor. Luwra takes care of generating a garbage-collection hook. The garbage-collector hook makes sure that the user type value is destructed when it is unreachable.
 
 ```c++
 // Register the metatable
