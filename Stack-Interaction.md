@@ -67,7 +67,7 @@ struct Value<T> {
     }
 
     static inline
-    int push(lua_State* lua, T value) {
+    size_t push(lua_State* lua, T value) {
         // Do push magic here
         return /* Number of values pushed */;
     } 
